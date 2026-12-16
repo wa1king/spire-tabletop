@@ -20,7 +20,9 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const frame = () => new Promise(resolve=>requestAnimationFrame(resolve));
 let loaded = 0;
 const partial = new Map();
-const total = 4;
+const workers = 5;
+const webFormat = /^(opening-tabletop\/.*-board\.png|retail\/maps\/map-act-i-a\.jpg|tabletop-backs\/monster-act-i\.png|tabletop-events\/act1-back\.png)$/;
+const compact = name => 'web/'+name.split('/').pop().replace(/\.(png|jpg)$/,'.webp');
 meter.max = pieces.length;
 function progress() {
   const bytes = loaded + [...partial.values()].reduce((sum,n)=>sum+n,0);
@@ -36,7 +38,10 @@ async function load(name, attempt) {
   };
   arm();
   try {
-    const response = await fetch(url(name),{signal:controller.signal,cache:attempt?'reload':'default'});
+    const useWeb = attempt < 2 && webFormat.test(name);
+    const response = await fetch(url(useWeb ? compact(name) : name),{
+      signal:controller.signal,cache:attempt?'reload':'default',priority:'high'
+    });
     if (!response.ok) throw new Error(name+' '+response.status);
     const reader = response.body.getReader();
     const parts = [];
@@ -83,7 +88,7 @@ async function prepare() {
       }
     }
   }
-  await Promise.all(Array.from({length:total},worker));
+  await Promise.all(Array.from({length:workers},worker));
   if (images.size!==pieces.length) {
     status.textContent='部分桌面资源未能加载';
     detail.textContent='还差 '+(pieces.length-images.size)+' 项，已加载的内容会保留。';
