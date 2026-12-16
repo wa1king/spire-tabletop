@@ -1,6 +1,35 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>杀戮尖塔 · 桌面小样</title>  <script type="module" crossorigin src="./assets/sample-CrS1_sBU.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/campaign-D_KCL8ze.js">
-  <link rel="stylesheet" crossorigin href="./assets/campaign-psn0O4x8.css">
-  <link rel="stylesheet" crossorigin href="./assets/sample-CChrvNfI.css">
-</head><body><div id="app"></div></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杀戮尖塔 · 桌面小样</title>
+<style>
+#loading{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;text-align:center;color:#f0dfb0;background:radial-gradient(ellipse at center,#33453e,#141d1d 76%);font:16px/1.6 "Microsoft YaHei",sans-serif}
+#loading section{width:min(80vw,360px)}
+#loading small{color:#c5ad7c;letter-spacing:.32em;font:600 15px serif;letter-spacing:.32em}
+#loading h1{font:500 25px/1.5 "Microsoft YaHei",sans-serif;color:#fff3d6;margin:16px 0}
+#loading progress{appearance:none;display:block;width:100%;height:6px;background:#162222;border:0;border-radius:3px;overflow:hidden}
+#loading progress::-webkit-progress-bar{background:#162222}
+#loading progress::-webkit-progress-value{background:#deb970;transition:width .18s}
+#loading progress::-moz-progress-bar{background:#deb970}
+#loading p{font:14px/1.6 "Microsoft YaHei",sans-serif;color:#d2d9cf;font-variant-numeric:tabular-nums}
+#loading button{font:16px "Microsoft YaHei";padding:10px 30px;border:1px solid #c8a269;border-radius:5px;background:#54412b;color:#fff1c9;cursor:pointer}
+#loading button[hidden]{display:none}
+</style>
+<link rel="modulepreload" href="./assets/sample-CrS1_sBU.js?table=2">
+<link rel="modulepreload" href="./assets/campaign-D_KCL8ze.js?table=2">
+<link rel="stylesheet" href="./assets/campaign-psn0O4x8.css">
+<link rel="stylesheet" href="./assets/sample-CChrvNfI.css?table=2">
+</head>
+<body>
+<div id="loading"><section>
+<small>杀戮尖塔 · 桌游</small>
+<h1 role="status">正在准备桌面</h1>
+<progress aria-label="桌面资源加载进度" value="0" max="19"></progress>
+<p>正在连接…</p><button hidden type="button">重新加载</button>
+</section></div>
+<div id="app" inert></div>
+<script type="module" src="./boot.js?table=2" onerror="document.querySelector('#loading p').textContent='网络连接失败，请刷新页面重试。'"></script>
+</body>
+</html>
